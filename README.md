@@ -26,9 +26,13 @@ Turn a set of photos into an endless zoom-out video. Every photo hides inside th
 - **Analogue effects.** VHS tape, colour fringe, bloom, grain, dust and scratches, light leaks, scan lines, lens bend, tape tear, glitch and vignette, with an option to run them only during transitions.
 - **Output.** 9:16, 4:5, 1:1 or 16:9 at 720p or 1080p and 24, 30 or 60 fps, looping or not. Silent H.264 MP4.
 
-## Hosting on GitHub Pages
+## Hosting
 
-Push this folder to a repository, then go to **Settings → Pages**, choose **Deploy from a branch**, and pick `main` with the `/ (root)` folder. The site will be live at `https://<user>.github.io/<repo>/`.
+The live site runs on **Cloudflare Pages**, deployed from `main` on every push.
+
+To host your own copy: in Cloudflare go to **Workers & Pages → Create → Pages → Connect to Git**, pick your fork, set the production branch to `main`, framework preset **None**, and leave the build command and output directory empty. Add a custom domain under **Custom domains** if you want one.
+
+It is a single static file, so any static host works too (GitHub Pages, Netlify, or just opening `index.html` locally).
 
 ## Browser support
 
