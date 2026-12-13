@@ -162,6 +162,56 @@ h3{font-size:12px;font-weight:600;color:var(--mute);margin:14px 0 8px}
 </style>
 <div id="modal"><div class="box"><h3 id="mt">Exporting</h3><div id="bar"><i></i></div><p id="msg"></p><video id="res" controls playsinline loop muted></video><div class="row"><button id="saveBtn" class="pri" type="button" style="display:none">Save MP4</button><button id="closeM" type="button">Close</button></div></div></div>
 
+<!-- ---------- share gate ----------
+  The hosted site asks visitors to post about it on X before using it.
+  Set SHARE_GATE to false (or delete this block) to turn it off in your own copy. -->
+<style>
+#gate{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+#gate[hidden]{display:none}
+#gate .box{width:min(420px,100%);display:flex;flex-direction:column;gap:14px}
+#gate h2{font-size:22px;font-weight:600;margin:0}
+#gate p{margin:0;color:var(--mute)}
+#gate ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+#gate a.pri{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--ink);color:var(--on);text-decoration:none;font-weight:500}
+#gate input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--soft);padding:0 12px;width:100%}
+#gate .err{color:#d33;font-size:13px;min-height:18px}
+</style>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gateT"><form class="box" id="gateF" novalidate>
+<h2 id="gateT">Share to unlock</h2>
+<p>Zoom chain is free and runs fully in your browser. To open it, post about it on X and paste the link to your post.</p>
+<ol><li>Post on X (the text is ready for you).</li><li>Copy the link to your post.</li><li>Paste it below.</li></ol>
+<a class="pri" id="gateShare" target="_blank" rel="noopener">Post on X</a>
+<label for="gateIn" style="font-size:13px;font-weight:600">Link to your post</label>
+<input id="gateIn" type="url" inputmode="url" autocomplete="off" placeholder="https://x.com/you/status/…">
+<div class="err" id="gateErr" role="alert"></div>
+<button type="submit">Unlock</button>
+</form></div>
+<script>
+{
+const SHARE_GATE=true;
+const SITE='https://zoomchain.ahm.et';
+const TEXT='Turned my photos into an endless zoom-out video, free and right in the browser:';
+const SINCE=Date.UTC(2026,11,13); // posts older than this do not count
+const KEY='zz-gate';
+const g=document.getElementById('gate');
+let ok=false;try{ok=!!localStorage.getItem(KEY)}catch(e){}
+if(SHARE_GATE&&!ok){
+  g.hidden=false;document.documentElement.style.overflow='hidden';
+  document.getElementById('gateShare').href='https://x.com/intent/post?text='+encodeURIComponent(TEXT)+'&url='+encodeURIComponent(SITE);
+  const inp=document.getElementById('gateIn'),err=document.getElementById('gateErr');
+  document.getElementById('gateF').addEventListener('submit',e=>{
+    e.preventDefault();
+    const m=inp.value.trim().match(/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/(?:[A-Za-z0-9_]{1,15}|i\/web|i)\/status\/(\d{6,25})(?:[/?#].*)?$/);
+    if(!m){err.textContent='That does not look like a link to a post on X.';return}
+    // Post IDs carry their creation time: (id >> 22) + Twitter epoch.
+    const t=Number((BigInt(m[1])>>22n)+1288834974657n);
+    if(t<SINCE||t>Date.now()+6e5){err.textContent='Paste the link to the post you just shared.';return}
+    try{localStorage.setItem(KEY,m[1])}catch(e){}
+    g.hidden=true;document.documentElement.style.overflow='';
+  });
+}
+}
+</script>
 <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.1/build/mp4-muxer.js"></script>
 <script>
 {
