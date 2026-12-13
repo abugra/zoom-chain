@@ -16,7 +16,7 @@ Turn a set of photos into an endless zoom-out video. Every photo hides inside th
 4. Tap **Adjust** on any transition to drag the four corners of its hiding spot. Corners can follow perspective, so a photo can sit in a window, a door or a sign.
 5. Hit **Export** to get an MP4.
 
-The hosted site asks you to post about it on X once before it opens. In your own copy, set `SHARE_GATE` to `false` near the bottom of `index.html` to turn that off.
+The hosted site asks you once to paste the link to its announcement post on X before it opens. In your own copy, set `GATE` to `false` near the bottom of `index.html` to turn that off.
 
 ## Features
 
