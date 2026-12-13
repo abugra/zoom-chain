@@ -2,7 +2,7 @@
 
 Turn a set of photos into an endless zoom-out video. Every photo hides inside the next one, and the camera pulls back through all of them.
 
-**Live:** https://abugra.github.io/zoom-chain/ (once GitHub Pages is on)
+**Live:** https://zoomchain.ahm.et
 
 ![Demo](demo.gif)
 
